@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Blood Bank Management System</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Blood Bank Management</div>
+  <div class="actions">
+    <button id="loginBtn" class="btn ghost">Admin Login</button>
+    <button id="exportBtn" class="btn">Export JSON</button>
+    <button id="importBtn" class="btn ghost">Import JSON</button>
+    <input id="importInput" type="file" accept="application/json" style="display:none">
+  </div>
+</header>
+
+<main class="container">
+  <aside class="sidebar">
+    <nav>
+      <button class="navlink active" data-target="donor">Donor Registration</button>
+      <button class="navlink" data-target="inventory">Blood Inventory</button>
+      <button class="navlink" data-target="request">Blood Request</button>
+      <button class="navlink" data-target="search">Search Donor</button>
+    </nav>
+
+    <section class="stats card">
+      <h3>Stats</h3>
+      <div class="stat-row"><span>Total Donors</span><strong id="statTotal">0</strong></div>
+      <div class="stat-row"><span>Available Units</span><strong id="statUnits">0</strong></div>
+    </section>
+
+    <section class="card admin-only" id="adminPanel" style="display:none;">
+      <h3>Admin Controls</h3>
+      <button id="clearAll" class="btn ghost">Clear All Data</button>
+    </section>
+  </aside>
+
+  <section class="content">
+    <!-- Donor Registration -->
+    <div class="card view" id="donor">
+      <h2>Donor Registration</h2>
+      <form id="donorForm" class="formgrid" autocomplete="off">
+        <div>
+          <label for="donorName">Full Name</label>
+          <input id="donorName" required minlength="3" placeholder="e.g. John Doe">
+        </div>
+        <div>
+          <label for="donorAge">Age</label>
+          <input id="donorAge" type="number" min="18" max="65" required>
+        </div>
+        <div>
+          <label for="donorBlood">Blood Group</label>
+          <select id="donorBlood" required>
+            <option value="">--select--</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option>
+            <option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+        <div>
+          <label for="donorMobile">Mobile</label>
+          <input id="donorMobile" required pattern="^[0-9\-\+\s]{7,15}$" placeholder="Phone number">
+        </div>
+        <div>
+          <label for="donorUnits">Units Donated</label>
+          <input id="donorUnits" type="number" min="1" value="1" required>
+        </div>
+        <div>
+          <label for="donorNote">Note (optional)</label>
+          <input id="donorNote" placeholder="e.g. regular donor">
+        </div>
+        <div style="grid-column:1/-1">
+          <button class="btn" id="addDonorBtn" type="submit">Register Donor</button>
+        </div>
+      </form>
+
+      <h3>Registered Donors</h3>
+      <div class="tablewrap">
+        <table id="donorTable">
+          <thead><tr><th>Name</th><th>Age</th><th>Blood</th><th>Units</th><th>Mobile</th><th>Note</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Inventory -->
+    <div class="card view" id="inventory" style="display:none;">
+      <h2>Blood Inventory</h2>
+      <div class="tablewrap">
+        <table id="inventoryTable">
+          <thead><tr><th>Blood Group</th><th>Units Available</th><th>Adjust</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Request -->
+    <div class="card view" id="request" style="display:none;">
+      <h2>Blood Request</h2>
+      <form id="requestForm" class="formgrid" autocomplete="off">
+        <div>
+          <label for="reqPatient">Patient Name</label>
+          <input id="reqPatient" required>
+        </div>
+        <div>
+          <label for="reqBlood">Needed Blood Group</label>
+          <select id="reqBlood" required>
+            <option value="">--select--</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option>
+            <option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+        <div>
+          <label for="reqUnits">Units Needed</label>
+          <input id="reqUnits" type="number" min="1" value="1" required>
+        </div>
+        <div style="grid-column:1/-1">
+          <button class="btn" id="requestBtn" type="submit">Request Blood</button>
+        </div>
+      </form>
+
+      <h3>Recent Requests</h3>
+      <div class="tablewrap">
+        <table id="requestsTable">
+          <thead><tr><th>Patient</th><th>Blood</th><th>Units</th><th>Date</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="card view" id="search" style="display:none;">
+      <h2>Search Donors</h2>
+      <div class="formgrid">
+        <div>
+          <label for="searchBlood">Blood Group</label>
+          <select id="searchBlood">
+            <option value="">--any--</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option>
+            <option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+        <div>
+          <label for="searchName">Name contains</label>
+          <input id="searchName" placeholder="partial name">
+        </div>
+        <div style="grid-column:1/-1">
+          <button class="btn ghost" id="searchBtn">Search</button>
+        </div>
+      </div>
+
+      <h3>Results</h3>
+      <div class="tablewrap">
+        <table id="searchTable">
+          <thead><tr><th>Name</th><th>Blood</th><th>Units</th><th>Mobile</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Login Modal -->
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modal-card">
+    <h3>Admin Login</h3>
+    <label for="adminPass">Password</label>
+    <input id="adminPass" type="password" placeholder="Enter admin password">
+    <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn ghost" id="modalClose">Cancel</button>
+      <button class="btn" id="modalLogin">Login</button>
+    </div>
+    <p class="muted">Default password: <strong>admin123</strong> (client-side demo only)</p>
+  </div>
+</div>
+
+<footer class="footer">
+  <small>Client-side demo • Data stored in browser localStorage • Not for production use</small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

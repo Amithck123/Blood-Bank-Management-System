@@ -1,0 +1,42 @@
+/* styles.css - simple responsive layout */
+:root{
+  --red:#c1121f; --dark:#0b1220; --muted:#6b7280; --card:#ffffff;
+  --glass: rgba(11,18,32,0.04);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:#f4f6f9;color:var(--dark);}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:linear-gradient(90deg,var(--red),#ef4444);color:#fff}
+.brand{font-weight:800}
+.actions{display:flex;gap:8px;align-items:center}
+.container{display:flex;gap:20px;padding:18px;max-width:1200px;margin:18px auto}
+.sidebar{width:260px;min-width:220px}
+.navlink{display:block;padding:10px 12px;border-radius:8px;border:none;background:transparent;color:var(--dark);text-align:left;margin-bottom:8px;cursor:pointer}
+.navlink.active{background:#fff;border:1px solid rgba(0,0,0,0.06);box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+.card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.04);margin-bottom:14px}
+.content{flex:1;min-width:300px}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.formgrid > div{min-width:0}
+.label{font-weight:600}
+input, select, textarea{width:100%;padding:10px;border:1px solid #e6e9ef;border-radius:8px}
+.btn{background:var(--red);color:#fff;padding:10px 12px;border-radius:8px;border:none;cursor:pointer}
+.btn.ghost{background:#fff;border:1px solid rgba(0,0,0,0.06);color:var(--dark)}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{background:var(--red);color:#fff;padding:10px;text-align:left}
+tbody td{padding:10px;border-bottom:1px solid #f1f3f5}
+.stat-row{display:flex;justify-content:space-between;padding:6px 0}
+.muted{color:var(--muted);font-size:13px;margin-top:8px}
+.footer{text-align:center;padding:12px;color:var(--muted);font-size:13px;margin-top:18px}
+
+/* modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);visibility:hidden;opacity:0;transition:all .18s}
+.modal[aria-hidden="false"]{visibility:visible;opacity:1}
+.modal-card{background:#fff;padding:16px;border-radius:10px;width:320px;box-shadow:0 12px 40px rgba(2,6,23,0.3)}
+.muted strong{font-family:monospace}
+
+/* small screens */
+@media (max-width:900px){
+  .container{flex-direction:column;padding:12px}
+  .sidebar{width:100%;display:flex;gap:8px;overflow:auto}
+  .formgrid{grid-template-columns:1fr}
+}
